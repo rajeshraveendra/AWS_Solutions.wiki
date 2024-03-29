@@ -140,3 +140,46 @@ conn Tunnel1 <br>
 <li> Go to on-premises network configuration and add a route to private network to route the traffic to AWS network through the openswan instance. </li>
 <li> Now the tunnel 1 will come up. </li>
 </ol></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## APPENDIX
+
+### OpenSwan Installation in Amazon Linux 2023
+
+* Login to Openswan server as root
+* Create a repo file with below content.
+<p><strong> # vim /etc/yum.repos.d/fedora.repo </strong>
+
+[fedora] <br>
+name=Fedora 36 - $basearch <br>
+#baseurl=http://download.example/pub/fedora/linux/releases/36/Everything/$basearch/os/ <br>
+metalink=https://mirrors.fedoraproject.org/metalink?repo=fedora-36&arch=$basearch <br>
+enabled=0 <br>
+countme=1 <br>
+metadata_expire=7d <br>
+repo_gpgcheck=0 <br>
+type=rpm <br>
+gpgcheck=1 <br>
+gpgkey=https://getfedora.org/static/fedora.gpg <br>
+skip_if_unavailable=False <br>
+
+* Install the package using below command <br>
+<strong># yum install libreswan -y </strong>
+</p>
