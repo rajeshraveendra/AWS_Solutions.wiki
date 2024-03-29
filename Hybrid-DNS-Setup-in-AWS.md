@@ -144,8 +144,8 @@ conn Tunnel1 <br>
 <li> Now the tunnel 1 will come up. </li>
 </ol></p> </p>
 
-## Task 2: DNS Server Setup
-<ol>
+Task 2: DNS Server Setup
+<p><ol>
 <li> Spin up a VM in the private network within the Datacentre. </li>
 <li> Allow following firewall rules </li>
 Inbound:  Allow Port 53 UDP from 192.168.0.0/16 <br>
@@ -162,13 +162,13 @@ Inbound: Allow Port 53 UDP from 10.16.0.0/16
 DNS1=192.168.11.240
 <li> Reboot the web & db servers. </li>
 <li> If the setup is in AWS, If the above steps for configuring the DNS client servers did not work, create a DHCP host set with name server as 192.168.11.240 (The DNS server IP) and domain name as mydomain.corp and attach to the VPC. Restart the servers in VPC to get that effected. </li>
-
+</ol></p>
 
 ## Task 3: Route 53 Private Hosted Zone Setup
-
-<p><ol>
+<p>
+<ol>
 <li> Go to AWS account, region where the VPC configuration exists. </li>
-<li> Create a stack by CloudFormation for The private hosted zone to create. Refer <a href="https://raw.githubusercontent.com/rajeshraveendra/AWS_Solutions/Linux-DNS-Configuration/Route53PrivateHostZone.yml">AWS Route 53 Private Hosted Zone Template</a>for CFT Template. </li> <br>
+<li> Create a stack by CloudFormation for The private hosted zone to create. Refer <a href="https://raw.githubusercontent.com/rajeshraveendra/AWS_Solutions/Linux-DNS-Configuration/Route53PrivateHostZone.yml">AWS Route 53 Private Hosted Zone Template</a> for CFT Template. </li> <br>
 The parameters used are: <br>
 
 * HostedZoneName: Domain Name of sub domain [non-prod.mydomain.corp]
@@ -192,8 +192,40 @@ The parameters used are: <br>
 ![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/58c343cd-7331-462b-b420-16ede66b1782)
 
 </ol>
+</p>
 
+## Task4: Rout 53 Inbound Outboud Resolvers Setup
 
+<p>
+<ol>
+<li> Go to AWS account, region where the VPC configuration exists. </li>
+<li> A Security Group with following rules for the endpoints will be created as part of below mentioned CF Stack. </li>
+Security Group Name: Route53_Inbound_Outbound_Resolver_SG <br>
+Rules:<br>
+Inbound: Allow Port 53 UDP from 192.168.0.0/16 [On-prem network]
+<li> Create a stack by CloudFormation for the inbound and Outbound Resolver Endpoints. Refer <a href="https://raw.githubusercontent.com/rajeshraveendra/AWS_Solutions/Linux-DNS-Configuration/DNS%20Resolvers.yml">AWS Route 53 Inbound Outbound Resolvers Template</a> for CFT. </li>
+
+Requirements are:<br>
+* Two private subnets in separate AZ (in same AZ also work).
+* Minimum 2 IPs per subnet selected.<br>
+
+The parameters used are:
+* pDomainName: mydomain.corp [external/on-prem domain name]
+* pDomainservers: 192.168.11.240, 8.8.8.8 [external/on-prem domain IP address]
+* pR53ResolverSecurityGroup: Route53_Inbound_Outbound_Resolver_SG [Select the Security Group created for Inbound Outbound endpoints.]
+* pSharingResoverRule: false [Select true only if you need to share the forwarder rule with another account.]
+* pDestinationAccountOwner: xxxxxxxxxx [Mandatory, if the value of parameter pSharingResolverRule is true]
+* pVPCID: <VPC ID where the endpoints to be created>
+* pSubnet1Name: <ID of first subnet where the first interface created. Better to select the subnet from one availability zone>
+* pSubnet2Name: <ID of second subnet where the second interface created. Better to select the subnet from another availability zone than the one selected for pSubnet1Name>
+* pVPCName: <VPC name where the Outbound rule to be associated with>
+
+<li> Once the stack is created, login to app server in AWS and check whether the on-prem dns can be resolved. </li>
+
+![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/e0c7984e-d2fa-415e-beac-b5e5ce30427c)
+
+</ol>
+</p>
 
 
 
