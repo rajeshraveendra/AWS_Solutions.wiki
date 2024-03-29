@@ -107,7 +107,7 @@ Outside IP Address type: PublicIpv4 </p>
 <p>Leave tunnel options as it is and create VPN connection.</p>
 <li> Once the VPN created go to TGW Route table and add static route to On-prem network through VPN attachment. </li>
 <li> Come back to Site to Site VPN connections, select the VPN connection and Download configuration [Select vendor as OpenSwan and Download] </li>
-<li> Go to On-prem Openswan server, login to it and install the Openswan Package. Follow [OpenSwan Installation in Amazon Linux 2023] </li>(https://github.com/rajeshraveendra/AWS_Solutions/wiki/Hybrid-DNS-Setup-in-AWS/_edit#_OpenSwan_Installation_in) procedure to install the package.
+<li> Go to On-prem Openswan server, login to it and install the Openswan Package. Follow [OpenSwan Installation in Amazon Linux 2023] </li>(https://github.com/rajeshraveendra/AWS_Solutions/wiki/Hybrid-DNS-Setup-in-AWS#openswan-installation-in-amazon-linux-2023) procedure to install the package.
 <li> Follow the procedure in downloaded configuration file to complete the setup. </li>
 <p>Make a note of these changes in the tunnel configuration.</p>
 
@@ -180,6 +180,6 @@ gpgcheck=1 <br>
 gpgkey=https://getfedora.org/static/fedora.gpg <br>
 skip_if_unavailable=False <br>
 
-* Install the package using below command <br>
+* Install the package using below command
 <strong># yum install libreswan -y </strong>
 </p>
