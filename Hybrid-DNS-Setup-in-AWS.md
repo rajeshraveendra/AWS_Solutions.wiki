@@ -1,4 +1,6 @@
 
+***
+
 
 ## Use Case
 <p>The master DNS server (mydomain.corp) is in the customer datacentre. Its subdomain (non-prod.mydomain.corp) is configured as a private hosted zone in AWS.</p>
@@ -119,13 +121,13 @@ conn Tunnel1 <br>
         &nbsp;&nbsp;&nbsp;&nbsp; type=tunnel <br>
         &nbsp;&nbsp;&nbsp;&nbsp; ikelifetime=8h <br>
         &nbsp;&nbsp;&nbsp;&nbsp; keylife=1h <br>
-        &nbsp;&nbsp;&nbsp;&nbsp; phase2alg=aes_gcm <br>
-        &nbsp;&nbsp;&nbsp;&nbsp; ike=aes256-sha1 <br>
-        &nbsp;&nbsp;&nbsp;&nbsp; #auth=esp <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; phase2alg=<strong>aes_gcm</strong> <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; ike=<strong>aes256-sha1</strong> <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; <strong>#auth=esp</strong> <br>
         &nbsp;&nbsp;&nbsp;&nbsp; keyingtries=%forever <br>
         &nbsp;&nbsp;&nbsp;&nbsp; keyexchange=ike <br>
-        &nbsp;&nbsp;&nbsp;&nbsp; leftsubnet=192.168.0.0/16 <br>
-        &nbsp;&nbsp;&nbsp;&nbsp; rightsubnet=10.16.0.0/16 <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; leftsubnet=<strong>192.168.0.0/16</strong> <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; rightsubnet=<strong>10.16.0.0/16</strong> <br>
         &nbsp;&nbsp;&nbsp;&nbsp; dpddelay=10 <br>
         &nbsp;&nbsp;&nbsp;&nbsp; dpdtimeout=30 <br>
         &nbsp;&nbsp;&nbsp;&nbsp; dpdaction=restart_by_peer </p>
