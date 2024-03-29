@@ -94,7 +94,7 @@ Version: 1.0 <br>
 <li> Go to AWS account, setup VPC, Create TGW and attach VPC to TGW. </li>
 <li> Create VPN Connection </li>
 <p>Go to VPC --> Site to Site VPN Connections --> Create VPN Connection </p>
-<p>Name: Rajesh_R_S2S_VPN <br>
+<p>Name: S2S_VPN <br>
 Target Gateway Type: Transit Gateway <br>
 Transit Gateway ID: Select the right TGW ID <br>
 Customer Gateway: New <br>
