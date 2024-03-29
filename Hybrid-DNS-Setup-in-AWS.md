@@ -166,13 +166,14 @@ DNS1=192.168.11.240
 
 ## Task 3: Route 53 Private Hosted Zone Setup
 
-1.	Go to AWS account, region where the VPC configuration exists.
-2.	Create a stack by CloudFormation for The private hosted zone to create. Refer AWS Route 53 Private Hosted Zone Template section for CFT Template.
-The parameters used are:
+<p><ol>
+<li> Go to AWS account, region where the VPC configuration exists. </li>
+<li> Create a stack by CloudFormation for The private hosted zone to create. Refer <a href="https://raw.githubusercontent.com/rajeshraveendra/AWS_Solutions/Linux-DNS-Configuration/Route53PrivateHostZone.yml">AWS Route 53 Private Hosted Zone Template</a>for CFT Template. </li> <br>
+The parameters used are: <br>
 
-	HostedZoneName: Domain Name of sub domain [non-prod.mydomain.corp]
-	RevCIDRReverseZone1: CIDR in reverse order[ example for CIDR 10.16.0.0/16 the input should be given as 0.16.10]
-	VPCID: ID of VPC where the hosted zone to be associated with.
+* HostedZoneName: Domain Name of sub domain [non-prod.mydomain.corp]
+* RevCIDRReverseZone1: CIDR in reverse order[ example for CIDR 10.16.0.0/16 the input should be given as 0.16.10]
+* VPCID: ID of VPC where the hosted zone to be associated with.<br>
 
 ![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/44956aad-dac6-43bb-b434-ecfc26447cc4)
 
@@ -182,15 +183,15 @@ The parameters used are:
 
 ![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/579af972-2aa2-48b4-bd01-b4f9f76a5657)
 
-3.	Go to hosted zone “non-prod.mydomain.corp” and add below A record for app server in AWS environment.
+<li> Go to hosted zone “non-prod.mydomain.corp” and add below A record for app server in AWS environment. </li><br>
 
 ![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/d0efe42c-7890-44e8-8943-237709247a2e)
-
-4.	Login to App server and check whether it is resolving the FQDN.
+<br>
+<li> Login to App server and check whether it is resolving the FQDN. </li><br>
 
 ![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/58c343cd-7331-462b-b420-16ede66b1782)
 
-
+</ol>
 
 
 
