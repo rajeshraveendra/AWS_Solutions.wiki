@@ -152,9 +152,9 @@ Inbound:  Allow Port 53 UDP from 192.168.0.0/16 <br>
 Inbound: Allow Port 53 UDP from 10.16.0.0/16
 <li> Login to server as root and install the named packages. </li>
 # yum install bind bind-utils -y
-<li> Create /var/named/mydomain.zone file. Refer section [/var/named/mydomain.zone](https://github.com/rajeshraveendra/AWS_Solutions/wiki/Hybrid-DNS-Setup-in-AWS/_edit#_/var/named/mydomain.zone_file) for the configuration. </li>
-<li> Create /var/named/reverse.zone file. Refer section [/var/named/reverse.zone](https://github.com/rajeshraveendra/AWS_Solutions/wiki/Hybrid-DNS-Setup-in-AWS/_edit#_/var/named/reverse.zone_file) for the configuration. </li>
-<li> Create /etc/named.conf file. Refer section <a href="https://raw.githubusercontent.com/rajeshraveendra/AWS_Solutions/d82d828c013e62fdd9661ceaf99c110c0fc3e0bc/etc_named.conf-Normal.txt" target="_blank" rel="noopener noreferrer">/etc/named.conf file</a> for the configuration. </li>
+<li> Create /var/named/mydomain.zone file. Refer the page <a href="https://raw.githubusercontent.com/rajeshraveendra/AWS_Solutions/Linux-DNS-Configuration/var_named_mydomain.zone-Normal.txt">/var/named/mydomain.zone</a> for the configuration. </li>
+<li> Create /var/named/reverse.zone file. Refer the page <a href="https://raw.githubusercontent.com/rajeshraveendra/AWS_Solutions/Linux-DNS-Configuration/var_named_reverse.zone.txt">/var/named/reverse.zone</a> for the configuration. </li>
+<li> Create /etc/named.conf file. Refer the page <a href="https://raw.githubusercontent.com/rajeshraveendra/AWS_Solutions/d82d828c013e62fdd9661ceaf99c110c0fc3e0bc/etc_named.conf-Normal.txt">/etc/named.conf </a> for the configuration. </li>
 <li> Restart and enable the service. </li>
 # service named restart <br>
 # chkconfig named on
