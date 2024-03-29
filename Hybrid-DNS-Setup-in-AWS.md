@@ -142,7 +142,7 @@ conn Tunnel1 <br>
 # chkconfig ipsec on
 <li> Go to on-premises network configuration and add a route to private network to route the traffic to AWS network through the openswan instance. </li>
 <li> Now the tunnel 1 will come up. </li>
-</ol></p>
+</ol></p> </p>
 
 ## Task 2: DNS Server Setup
 <ol>
@@ -164,8 +164,31 @@ DNS1=192.168.11.240
 <li> If the setup is in AWS, If the above steps for configuring the DNS client servers did not work, create a DHCP host set with name server as 192.168.11.240 (The DNS server IP) and domain name as mydomain.corp and attach to the VPC. Restart the servers in VPC to get that effected. </li>
 
 
+## Task 3: Route 53 Private Hosted Zone Setup
 
+1.	Go to AWS account, region where the VPC configuration exists.
+2.	Create a stack by CloudFormation for The private hosted zone to create. Refer AWS Route 53 Private Hosted Zone Template section for CFT Template.
+The parameters used are:
 
+	HostedZoneName: Domain Name of sub domain [non-prod.mydomain.corp]
+	RevCIDRReverseZone1: CIDR in reverse order[ example for CIDR 10.16.0.0/16 the input should be given as 0.16.10]
+	VPCID: ID of VPC where the hosted zone to be associated with.
+
+![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/44956aad-dac6-43bb-b434-ecfc26447cc4)
+
+![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/3d3910ed-9829-4d58-9e7f-e9e709cc6a2d)
+
+![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/a67ad4b7-5930-4fb8-91c0-cb4178a6f731)
+
+![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/579af972-2aa2-48b4-bd01-b4f9f76a5657)
+
+3.	Go to hosted zone “non-prod.mydomain.corp” and add below A record for app server in AWS environment.
+
+![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/d0efe42c-7890-44e8-8943-237709247a2e)
+
+4.	Login to App server and check whether it is resolving the FQDN.
+
+![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/58c343cd-7331-462b-b420-16ede66b1782)
 
 
 
