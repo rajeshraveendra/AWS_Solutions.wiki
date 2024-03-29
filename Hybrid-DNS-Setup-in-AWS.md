@@ -63,3 +63,16 @@
     <td>AWS – Private Subnet</td>
   </tr>
 </table>
+
+## Architecture Diagram
+
+![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/877a03b9-95e2-481f-9d03-61e647780bb6)
+
+## Task Lists
+
+1. Setup a VPN Connection between On-premises and AWS
+2. Configure a DNS Server in private network of On-premises with domain mydomain.corp
+3. Create a Route 53 private hosted zone for non-prod.mydomain.corp in AWS. And add a record for app server.
+4. Create Route 53 Inbound, Outbound resolvers and forward rules in AWS
+5. Modify the on-premises DNS server for sub domain zone and forwarding the traffic to Inbound resolver IPs.
+
