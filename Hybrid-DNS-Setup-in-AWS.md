@@ -76,15 +76,16 @@
 <li> Create Route 53 Inbound, Outbound resolvers and forward rules in AWS. </li>
 <li> Modify the on-premises DNS server for sub domain zone and forwarding the traffic to Inbound resolver IPs. </li>
 </ol></p>
-## Task 1: VPN Setup
 
-1. Spin up a VM with static public IP (EIP in case the system in AWS)
-2. Disable source & destination check of the VM
-3. Attach a Security group (Firewall rules) with it with below rules in it.
+## Task 1: VPN Setup
+<p><ol>
+<li> Spin up a VM with static public IP (EIP in case the system in AWS) </li>
+<li> Disable source & destination check of the VM </li>
+<li> Attach a Security group (Firewall rules) with it with below rules in it. </li>
 <p>Inbound Rule: Allow Port 22 TCP from 0.0.0.0/0 <br>
    Inbound Rule: Allow Port 53 UDP from 192.168.0.0/16</p>
-4. Go to AWS account, setup VPC, Create TGW and attach VPC to TGW.
-5. Create VPN Connection
+<li> Go to AWS account, setup VPC, Create TGW and attach VPC to TGW. </li>
+<li> Create VPN Connection </li>
 <p>Go to VPC --> Site to Site VPN Connections --> Create VPN Connection </p>
 <p>Name: Rajesh_R_S2S_VPN <br>
 Target Gateway Type: Transit Gateway <br>
@@ -100,10 +101,10 @@ Remote IP4 Network CIDR: AWS side CIDR [10.16.0.0/16] <br>
 Outside IP Address type: PublicIpv4 </p>
 
 <p>Leave tunnel options as it is and create VPN connection.</p>
-6.	Once the VPN created go to TGW Route table and add static route to On-prem network through VPN attachment.
-7.	Come back to Site to Site VPN connections, select the VPN connection and Download configuration [Select vendor as OpenSwan and Download]
-8.	Go to On-prem Openswan server, login to it and install the Openswan Package. Follow [OpenSwan Installation in Amazon Linux 2023](https://github.com/rajeshraveendra/AWS_Solutions/wiki/Hybrid-DNS-Setup-in-AWS/_edit#_OpenSwan_Installation_in) procedure to install the package.
-9.	Follow the procedure in downloaded configuration file to complete the setup.
+<li> Once the VPN created go to TGW Route table and add static route to On-prem network through VPN attachment. </li>
+<li> Come back to Site to Site VPN connections, select the VPN connection and Download configuration [Select vendor as OpenSwan and Download] </li>
+<li> Go to On-prem Openswan server, login to it and install the Openswan Package. Follow [OpenSwan Installation in Amazon Linux 2023] </li>(https://github.com/rajeshraveendra/AWS_Solutions/wiki/Hybrid-DNS-Setup-in-AWS/_edit#_OpenSwan_Installation_in) procedure to install the package.
+<li> Follow the procedure in downloaded configuration file to complete the setup. </li>
 <p>Make a note of these changes in the tunnel configuration.</p>
 
 <p>
@@ -127,10 +128,11 @@ authby=secret <br>
         dpdtimeout=30 <br>
         dpdaction=restart_by_peer </p>
 
-10.	Proceed with further configuration as per the downloaded configuration file.
-11.	Restart ipsec service
+<li> Proceed with further configuration as per the downloaded configuration file. </li>
+<li> Restart ipsec service </li>
 # service ipsec restart
-12.	Enable ipsec service
+<li> Enable ipsec service </li>
 # chkconfig ipsec on
-13.	Go to on-premises network configuration and add a route to private network to route the traffic to AWS network through the openswan instance.
-14.	Now the tunnel 1 will come up.
+<li> Go to on-premises network configuration and add a route to private network to route the traffic to AWS network through the openswan instance. </li>
+<li> Now the tunnel 1 will come up. </li>
+</ol></p>
