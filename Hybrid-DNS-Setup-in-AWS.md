@@ -5,4 +5,20 @@
 ![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/f4b5e6a7-6d7f-4b48-b495-652e368ad220)
 
 ## DNS Details
-
+<table>
+  <tr>
+    <th>Domain Name</th>
+    <th>Located at</th>
+    <th>DNS Server</th>
+  </tr>
+  <tr>
+    <td>mydomain.corp</td>
+    <td>Datacentre</td>
+    <td>192.168.11.240</td>
+  </tr>
+  <tr>
+    <td>non-prod.mydomain.com</td>
+    <td>AWS</td>
+    <td>Route 53 Private HZ</td>
+  </tr>
+</table>
