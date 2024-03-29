@@ -154,7 +154,7 @@ Inbound: Allow Port 53 UDP from 10.16.0.0/16
 # yum install bind bind-utils -y
 <li> Create /var/named/mydomain.zone file. Refer section [/var/named/mydomain.zone](https://github.com/rajeshraveendra/AWS_Solutions/wiki/Hybrid-DNS-Setup-in-AWS/_edit#_/var/named/mydomain.zone_file) for the configuration. </li>
 <li> Create /var/named/reverse.zone file. Refer section [/var/named/reverse.zone](https://github.com/rajeshraveendra/AWS_Solutions/wiki/Hybrid-DNS-Setup-in-AWS/_edit#_/var/named/reverse.zone_file) for the configuration. </li>
-<li> Create /etc/named.conf file. Refer section [/etc/named.conf file](https://github.com/rajeshraveendra/AWS_Solutions/wiki/Hybrid-DNS-Setup-in-AWS/_edit#_/etc/named.conf_file) for the configuration. </li>
+<li> Create /etc/named.conf file. Refer section <a href="https://raw.githubusercontent.com/rajeshraveendra/AWS_Solutions/d82d828c013e62fdd9661ceaf99c110c0fc3e0bc/etc_named.conf-Normal.txt" target="_blank" rel="noopener noreferrer">/etc/named.conf file</a> for the configuration. </li>
 <li> Restart and enable the service. </li>
 # service named restart <br>
 # chkconfig named on
