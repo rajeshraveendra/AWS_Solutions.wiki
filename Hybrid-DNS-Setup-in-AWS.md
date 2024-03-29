@@ -22,3 +22,44 @@
     <td>Route 53 Private HZ</td>
   </tr>
 </table>
+
+## Server Details
+
+<table>
+  <tr>
+    <th>Purpose</th>
+    <th>Server Name</th>
+    <th>IP Address</th>
+    <th>Located at</th>
+  </tr>
+  <tr>
+    <td>VPN Server – Open Swan</td>
+    <td>vpn.mydomain.corp</td>
+    <td>192.168.1.179</td>
+    <td>DC – Public Network</td>
+  </tr>
+  <tr>
+    <td>Web Server</td>
+    <td>web.mydomain.corp</td>
+    <td>192.168.11.100</td>
+    <td>DC – Private Network</td>
+  </tr>
+  <tr>
+    <td>Database Server</td>
+    <td>db.mydomain.corp</td>
+    <td>192.168.11.150</td>
+    <td>DC – Private Network</td>
+  </tr>
+  <tr>
+    <td>DNS Server</td>
+    <td>dns.mydomain.corp</td>
+    <td>192.168.11.240</td>
+    <td>DC – Private Network</td>
+  </tr>
+  <tr>
+    <td>App Server</td>
+    <td>app.non-prod.mydomain.corp</td>
+    <td>10.16.11.20</td>
+    <td>AWS – Private Subnet</td>
+  </tr>
+</table>
