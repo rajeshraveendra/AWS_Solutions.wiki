@@ -245,6 +245,7 @@ The parameters used are:
 ![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/bf190c81-7419-43fd-91df-f2d782fc7576)
 
 * If the DNS name in AWS private zone is an entirely different DNS name from the on-prem domain, this this step can be ignored.<br>
+
 <strong>In case of a different domain name:</strong><br>
 
 ![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/f07a4391-ab08-4d7a-83b1-b34f70c6322f)
