@@ -69,22 +69,22 @@
 ![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/877a03b9-95e2-481f-9d03-61e647780bb6)
 
 ## Task Lists
-
-1. Setup a VPN Connection between On-premises and AWS
-2. Configure a DNS Server in private network of On-premises with domain mydomain.corp
-3. Create a Route 53 private hosted zone for non-prod.mydomain.corp in AWS. And add a record for app server.
-4. Create Route 53 Inbound, Outbound resolvers and forward rules in AWS
-5. Modify the on-premises DNS server for sub domain zone and forwarding the traffic to Inbound resolver IPs.
-
+<ol>
+<li> Setup a VPN Connection between On-premises and AWS. </li>
+<li> Configure a DNS Server in private network of On-premises with domain mydomain.corp </li>
+<li> Create a Route 53 private hosted zone for non-prod.mydomain.corp in AWS. And add a record for app server. </li>
+<li> Create Route 53 Inbound, Outbound resolvers and forward rules in AWS. </li>
+<li> Modify the on-premises DNS server for sub domain zone and forwarding the traffic to Inbound resolver IPs. </li>
+</ol>
 ## Task 1: VPN Setup
 
-1.	Spin up a VM with static public IP (EIP in case the system in AWS)
-2.	Disable source & destination check of the VM
-3.	Attach a Security group (Firewall rules) with it with below rules in it.
+1. Spin up a VM with static public IP (EIP in case the system in AWS)
+2. Disable source & destination check of the VM
+3. Attach a Security group (Firewall rules) with it with below rules in it.
 <p>Inbound Rule: Allow Port 22 TCP from 0.0.0.0/0 <br>
    Inbound Rule: Allow Port 53 UDP from 192.168.0.0/16</p>
-4.	Go to AWS account, setup VPC, Create TGW and attach VPC to TGW.
-5.	Create VPN Connection
+4. Go to AWS account, setup VPC, Create TGW and attach VPC to TGW.
+5. Create VPN Connection
 <p>Go to VPC --> Site to Site VPN Connections --> Create VPN Connection </p>
 <p>Name: Rajesh_R_S2S_VPN <br>
 Target Gateway Type: Transit Gateway <br>
@@ -108,7 +108,7 @@ Outside IP Address type: PublicIpv4 </p>
 
 <p>
 conn Tunnel1 <br>
-        authby=secret <br>
+authby=secret <br>
         auto=start <br>
         left=%defaultroute <br>
         leftid=65.2.105.139 <br>
