@@ -24,7 +24,7 @@ Version: 1.0 <br>
     <td>192.168.11.240</td>
   </tr>
   <tr>
-    <td>non-prod.mydomain.com</td>
+    <td>non-prod.mydomain.corp</td>
     <td>AWS</td>
     <td>Route 53 Private HZ</td>
   </tr>
