@@ -69,13 +69,13 @@
 ![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/877a03b9-95e2-481f-9d03-61e647780bb6)
 
 ## Task Lists
-<ol>
+<p><ol>
 <li> Setup a VPN Connection between On-premises and AWS. </li>
 <li> Configure a DNS Server in private network of On-premises with domain mydomain.corp </li>
 <li> Create a Route 53 private hosted zone for non-prod.mydomain.corp in AWS. And add a record for app server. </li>
 <li> Create Route 53 Inbound, Outbound resolvers and forward rules in AWS. </li>
 <li> Modify the on-premises DNS server for sub domain zone and forwarding the traffic to Inbound resolver IPs. </li>
-</ol>
+</ol></p>
 ## Task 1: VPN Setup
 
 1. Spin up a VM with static public IP (EIP in case the system in AWS)
