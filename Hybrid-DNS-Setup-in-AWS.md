@@ -76,3 +76,61 @@
 4. Create Route 53 Inbound, Outbound resolvers and forward rules in AWS
 5. Modify the on-premises DNS server for sub domain zone and forwarding the traffic to Inbound resolver IPs.
 
+## Task 1: VPN Setup
+
+1.	Spin up a VM with static public IP (EIP in case the system in AWS)
+2.	Disable source & destination check of the VM
+3.	Attach a Security group (Firewall rules) with it with below rules in it.
+<p>Inbound Rule: Allow Port 22 TCP from 0.0.0.0/0</p>
+<p>Inbound Rule: Allow Port 53 UDP from 192.168.0.0/16</p>
+4.	Go to AWS account, setup VPC, Create TGW and attach VPC to TGW.
+5.	Create VPN Connection
+<p>Go to VPC --> Site to Site VPN Connections --> Create VPN Connection <br>
+Name: Rajesh_R_S2S_VPN <br>
+Target Gateway Type: Transit Gateway <br>
+Transit Gateway ID: Select the right TGW ID <br>
+Customer Gateway: New
+IP Address: Public IP of OpenSwan server in Datacentre
+Certificate ARN: Leave it as it is
+BGP ASN: 65001
+Routing Options: Static
+Tunnel Inside IP version: IP4
+Local IP4 Network CIDR: On-prem Private CIDR [192.168.0.0/16]
+Remote IP4 Network CIDR: AWS side CIDR [10.16.0.0/16]
+Outside IP Address type: PublicIpv4
+
+Leave tunnel options as it is and create VPN connection.
+6.	Once the VPN created go to TGW Route table and add static route to On-prem network through VPN attachment.
+7.	Come back to Site to Site VPN connections, select the VPN connection and Download configuration [Select vendor as OpenSwan and Download]
+8.	Go to On-prem Openswan server, login to it and install the Openswan Package. Follow [OpenSwan Installation in Amazon Linux 2023](https://github.com/rajeshraveendra/AWS_Solutions/wiki/Hybrid-DNS-Setup-in-AWS/_edit#_OpenSwan_Installation_in) procedure to install the package.
+9.	Follow the procedure in downloaded configuration file to complete the setup.
+Make a note of these changes in the tunnel configuration.
+
+
+conn Tunnel1
+        authby=secret
+        auto=start
+        left=%defaultroute
+        leftid=65.2.105.139
+        right=34.201.190.163
+        type=tunnel
+        ikelifetime=8h
+        keylife=1h
+        phase2alg=aes_gcm
+        ike=aes256-sha1
+        #auth=esp
+        keyingtries=%forever
+        keyexchange=ike
+        leftsubnet=192.168.0.0/16
+        rightsubnet=10.16.0.0/16
+        dpddelay=10
+        dpdtimeout=30
+        dpdaction=restart_by_peer
+
+10.	Proceed with further configuration as per the downloaded configuration file.
+11.	Restart ipsec service
+# service ipsec restart
+12.	Enable ipsec service
+# chkconfig ipsec on
+13.	Go to on-premises network configuration and add a route to private network to route the traffic to AWS network through the openswan instance.
+14.	Now the tunnel 1 will come up.
