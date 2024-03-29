@@ -232,19 +232,28 @@ The parameters used are:
 <p>
 <ol>
 <li> Get the IP addresses of Inbound Resolver Endpoints from the AWS console. </li>
+
 ![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/cba632cb-6598-4341-aba7-1afe79c8c827)
+
 <li> Edit the file /etc/named.conf in the on-prem dns server and add the forwarder zone in it. Refer the file <a href="https://raw.githubusercontent.com/rajeshraveendra/AWS_Solutions/Linux-DNS-Configuration/etc_named.conf.txt"> /etc/named.conf </a> for the configuration of forwarding in DNS. </li>
-<strong>In case of a subdomain:</strong>
+<strong>In case of a subdomain:</strong><br>
+
 ![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/122e1570-3d3d-433f-8152-5c3ecc84214f)
+
 * If the forwarded zone is a subdomain of existing domain, then add the below entry in zone file of parent dans. In this case it is /var/named/mydomain.zone. Refer file <a href="https://raw.githubusercontent.com/rajeshraveendra/AWS_Solutions/Linux-DNS-Configuration/var_named_mydomain.zone.txt">/var/named/mydomain.zone</a> for sub domain configuration.
+
 ![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/bf190c81-7419-43fd-91df-f2d782fc7576)
+
 * If the DNS name in AWS private zone is an entirely different DNS name from the on-prem domain, this this step can be ignored.
-<strong>In case of a different domain name:</strong>
+<strong>In case of a different domain name:</strong><br>
+
 ![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/f07a4391-ab08-4d7a-83b1-b34f70c6322f)
+
 <li> Restart the DNS service in the server. </li>
 # service named restart
 
 <li> Check whether the DNS server can resolve the AWS domain name. </li>
+
 ![image](https://github.com/rajeshraveendra/AWS_Solutions/assets/144806783/524279d7-9a5f-4b27-8d94-cbb7ad325182)
 
 </ol>
