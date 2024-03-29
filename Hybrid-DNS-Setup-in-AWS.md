@@ -1,5 +1,8 @@
 
-***
+Author: rajeshraveendra@gmail.com <br>
+Date: 29-03-2024 <br>
+Version: 1.0 <br>
+<br>
 
 
 ## Use Case
@@ -141,6 +144,24 @@ conn Tunnel1 <br>
 <li> Now the tunnel 1 will come up. </li>
 </ol></p>
 
+## Task 2: DNS Server Setup
+<ol>
+<li> Spin up a VM in the private network within the Datacentre. </li>
+<li> Allow following firewall rules </li>
+Inbound:  Allow Port 53 UDP from 192.168.0.0/16 <br>
+Inbound: Allow Port 53 UDP from 10.16.0.0/16
+<li> Login to server as root and install the named packages. </li>
+# yum install bind bind-utils -y
+<li> Create /var/named/mydomain.zone file. Refer section [/var/named/mydomain.zone](https://github.com/rajeshraveendra/AWS_Solutions/wiki/Hybrid-DNS-Setup-in-AWS/_edit#_/var/named/mydomain.zone_file) for the configuration. </li>
+<li> Create /var/named/reverse.zone file. Refer section [/var/named/reverse.zone](https://github.com/rajeshraveendra/AWS_Solutions/wiki/Hybrid-DNS-Setup-in-AWS/_edit#_/var/named/reverse.zone_file) for the configuration. </li>
+<li> Create /etc/named.conf file. Refer section [/etc/named.conf file](https://github.com/rajeshraveendra/AWS_Solutions/wiki/Hybrid-DNS-Setup-in-AWS/_edit#_/etc/named.conf_file) for the configuration. </li>
+<li> Restart and enable the service. </li>
+# service named restart <br>
+# chkconfig named on
+<li> n the web & db servers, add the DNS server details to /etc/sysconfig/network-scripts/ifcfg-eth0 </li>
+DNS1=192.168.11.240
+<li> Reboot the web & db servers. </li>
+<li> If the setup is in AWS, If the above steps for configuring the DNS client servers did not work, create a DHCP host set with name server as 192.168.11.240 (The DNS server IP) and domain name as mydomain.corp and attach to the VPC. Restart the servers in VPC to get that effected. </li>
 
 
 
