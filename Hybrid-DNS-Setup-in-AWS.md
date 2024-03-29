@@ -1,3 +1,5 @@
+
+
 ## Use Case
 <p>The master DNS server (mydomain.corp) is in the customer datacentre. Its subdomain (non-prod.mydomain.corp) is configured as a private hosted zone in AWS.</p>
 <p>The web server in datacentre must reach the app server in AWS and app server in AWS should fetch the data from database which is in datacentre. The application has inter-communication configured with FQDN of resources.</p>
@@ -109,24 +111,24 @@ Outside IP Address type: PublicIpv4 </p>
 
 <p>
 conn Tunnel1 <br>
-authby=secret <br>
-        auto=start <br>
-        left=%defaultroute <br>
-        leftid=65.2.105.139 <br>
-        right=34.201.190.163 <br>
-        type=tunnel <br>
-        ikelifetime=8h <br>
-        keylife=1h <br>
-        phase2alg=aes_gcm <br>
-        ike=aes256-sha1 <br>
-        #auth=esp <br>
-        keyingtries=%forever <br>
-        keyexchange=ike <br>
-        leftsubnet=192.168.0.0/16 <br>
-        rightsubnet=10.16.0.0/16 <br>
-        dpddelay=10 <br>
-        dpdtimeout=30 <br>
-        dpdaction=restart_by_peer </p>
+        &nbsp;&nbsp;&nbsp;&nbsp; authby=secret <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; auto=start <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; left=%defaultroute <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; leftid=65.2.105.139 <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; right=34.201.190.163 <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; type=tunnel <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; ikelifetime=8h <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; keylife=1h <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; phase2alg=aes_gcm <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; ike=aes256-sha1 <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; #auth=esp <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; keyingtries=%forever <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; keyexchange=ike <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; leftsubnet=192.168.0.0/16 <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; rightsubnet=10.16.0.0/16 <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; dpddelay=10 <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; dpdtimeout=30 <br>
+        &nbsp;&nbsp;&nbsp;&nbsp; dpdaction=restart_by_peer </p>
 
 <li> Proceed with further configuration as per the downloaded configuration file. </li>
 <li> Restart ipsec service </li>
