@@ -5,13 +5,13 @@ To implement and test a **Multi-VPC Hub and Spoke architecture** on AWS using **
 <img width="3256" height="400" alt="image" src="https://github.com/user-attachments/assets/2f5993c5-b729-4d28-a130-32537a709462" />
 
 # Components
-VPCs	            4
-Subnets per VPC	    6
-Route Tables	    6 per VPC (24 total)
-Transit Gateway	    1
-TGW Attachments	    4
-Internet Gateways   4
-Bastion Host        1
+* VPCs	            4
+* Subnets per VPC	    6
+* Route Tables	    6 per VPC (24 total)
+* Transit Gateway	    1
+* TGW Attachments	    4
+* Internet Gateways   4
+* Bastion Host        1
 
 # VPC and Subnet Configuration
 Each VPC has:
