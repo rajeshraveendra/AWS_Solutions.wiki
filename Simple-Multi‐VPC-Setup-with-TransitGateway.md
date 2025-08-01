@@ -11,6 +11,7 @@ Route Tables	    6 per VPC (24 total)
 Transit Gateway	    1
 TGW Attachments	    4
 Internet Gateways   4
+Bastion Host        1
 
 # VPC and Subnet Configuration
 Each VPC has:
