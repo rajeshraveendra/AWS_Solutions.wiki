@@ -4,4 +4,23 @@ To implement and test a **Multi-VPC Hub and Spoke architecture** on AWS using **
 # Architecture Diagram
 <img width="3256" height="400" alt="image" src="https://github.com/user-attachments/assets/2f5993c5-b729-4d28-a130-32537a709462" />
 
+# Components
+<html>
+<body>
+<!--StartFragment-->
+VPCs | 4
+-- | --
+
+
+<!--EndFragment-->
+</body>
+</html>
+# VPC and Subnet Configuration
+Each VPC has:
+* A unique /24 CIDR block
+* 2x TGW Subnets (/28) – for TGW attachments in different AZs
+* 2x Private Subnets (/27)
+* 2x Public Subnets (/27)
+* An Internet Gateway (IGW)
+* Dedicated Route Tables per subnet category
 
