@@ -30,5 +30,7 @@ Note: The CIDR blocks for the VPCs can be customized as per your requirements. T
 <img width="437" height="271" alt="image" src="https://github.com/user-attachments/assets/b42998d6-f21e-4bb8-807c-f06c97125960" />
 <img width="437" height="272" alt="image" src="https://github.com/user-attachments/assets/e84ed16c-bc96-4583-a090-dc20024eece5" />
 
+# Transit Gateway Details
+<img width="329" height="258" alt="image" src="https://github.com/user-attachments/assets/78228d1b-a915-42c3-bc18-bd22bdd3a4c6" />
 
 
