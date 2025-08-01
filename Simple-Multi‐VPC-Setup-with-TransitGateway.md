@@ -783,7 +783,7 @@ table.MsoTableGrid
 <!--StartFragment-->
 
 
-VPC Name | VPC CIDR | Internet Gateway | Subnet Names | Subnet CIDRs | Route Table | Route entries
+VPC Name | VPC CIDR | Internet   Gateway | Subnet Names | Subnet CIDRs | Route Table | Route entries
 -- | -- | -- | -- | -- | -- | --
 VPC1 | 10.10.0.0/24 | VPC1-IGW | VPC1-Tgw1 | 10.10.0.0/28 | VPC1-TgwRT1 | 10.10.0.0/24 – local   10.20.0.0/24 – tgw   10.30.0.0/24 – Tgw   10.40.0.0/24 - Tgw
 VPC1-Tgw2 | 10.10.0.16/28 | VPC1-TgwRT2 | 10.10.0.0/24 – local   10.20.0.0/24 – tgw   10.30.0.0/24 – Tgw   10.40.0.0/24 - Tgw
@@ -829,5 +829,3 @@ VPC1	10.10.0.0/24	VPC1-IGW	VPC1-Tgw1	10.10.0.0/28	[VPC1-TgwRT1](https://ap-south
 10.30.0.0/24 – Tgw
 10.40.0.0/24 – Tgw
 0.0.0.0/0 - IGW
-
-
