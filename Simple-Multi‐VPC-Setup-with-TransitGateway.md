@@ -1,6 +1,9 @@
 # Objective
 To implement and test a **Multi-VPC Hub and Spoke architecture** on AWS using **Transit Gateway (TGW)** as the centralized routing hub for four VPCs (VPC1 to VPC4). Each VPC will contain structured subnets and route configurations enabling inter-VPC communication via the TGW.
 
+## CloudFormation Template
+[multi-vpc-Basic-setup.yml](https://raw.githubusercontent.com/rajeshraveendra/AWS_Solutions/refs/heads/Multi-VPC-Basic-Setup-Ref1/multi-vpc-Basic-setup.yml)
+
 # Architecture Diagram
 <img width="3256" height="400" alt="image" src="https://github.com/user-attachments/assets/2f5993c5-b729-4d28-a130-32537a709462" />
 
