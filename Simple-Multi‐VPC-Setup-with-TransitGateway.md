@@ -26,3 +26,9 @@ Each VPC has:
 Note: The CIDR blocks for the VPCs can be customized as per your requirements. The VPC CIDRs provided in this document are intended for reference purposes only.
 
 <img width="440" height="273" alt="image" src="https://github.com/user-attachments/assets/633d09fa-ebc7-42f4-9733-08be286ab046" />
+<img width="438" height="272" alt="image" src="https://github.com/user-attachments/assets/952b46b2-9c77-4797-bbf7-f6fabe08ed32" />
+<img width="437" height="271" alt="image" src="https://github.com/user-attachments/assets/b42998d6-f21e-4bb8-807c-f06c97125960" />
+<img width="437" height="272" alt="image" src="https://github.com/user-attachments/assets/e84ed16c-bc96-4583-a090-dc20024eece5" />
+
+
+
