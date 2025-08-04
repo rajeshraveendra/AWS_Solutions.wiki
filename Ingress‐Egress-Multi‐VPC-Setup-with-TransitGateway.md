@@ -7,7 +7,7 @@ This architecture implements a scalable and secure multi-VPC design with central
 
 # Architecture Diagram
 
-<img width="900" height="600" alt="image" src="https://github.com/user-attachments/assets/81babad4-6ed8-4f0e-8f85-c04d820ea2f2" />
+<img width="900" height="500" alt="image" src="https://github.com/user-attachments/assets/81babad4-6ed8-4f0e-8f85-c04d820ea2f2" />
 
 
 **1. Ingress VPC**
