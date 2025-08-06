@@ -84,16 +84,20 @@ To enable centralized traffic inspection through the **Inspection VPC**, each VP
 
 Here’s how each route table is configured:
 
-📥 **Ingress VPC Route Table**
+ **Ingress VPC Route Table**
+
 The **Ingress VPC** is responsible for handling incoming Internet traffic via an Application Load Balancer (ALB). Its TGW attachment is associated with a **TGW route table **that has a **default route (0.0.0.0/0)** pointing to the **Inspection VPC**. This ensures that any inbound traffic first gets inspected by the Network Firewall before reaching the application workloads in VPC1.
 
-📤 **Egress VPC Route Table**
+ **Egress VPC Route Table**
+
 The **Egress VPC** acts as the centralized NAT and Internet egress point for the entire environment. **It uses dedicated TGW route table**. This route table has a default route (**0.0.0.0/0**) pointing to the **Inspection VPC**, ensuring that all response traffic from internet gets inspected before reaching the source servers in AWS.
 
-🏗️ **VPC1 & VPC2 Route Tables**
+ **VPC1 & VPC2 Route Tables**
+
 Both **Application VPCs** (VPC1 and VPC2) also use dedicated TGW route tables each, with their TGW attachments configured to forward all traffic destined for the Internet or any destination (0.0.0.0/0) to the **Inspection VPC**. This forces all outbound (north-south) and inter-VPC (east-west) traffic to pass through the Network Firewall.
 
-🔎 **Inspection VPC Route Table**
+ **Inspection VPC Route Table**
+
 The **Inspection VPC** plays a central role and has its TGW attachment associated with its own **dedicated route table**. This route table has:
 
 * A **default route (0.0.0.0/0)** pointing to the **Egress VPC**, allowing Internet-outbound traffic to continue its journey through the NAT gateway **after inspection**.
@@ -102,22 +106,22 @@ The **Inspection VPC** plays a central role and has its TGW attachment associate
 
 This route configuration effectively forces **all traffic through the firewall**—no matter if it's coming from the Internet, destined for it, or moving between application VPCs.
 
-# 🔐 Traffic Flow Scenarios
+#  Traffic Flow Scenarios
 
-🔽 **North-South Inbound**
+ **North-South Inbound**
 
 1. External user hits the **ALB in Ingress VPC**.
 2. ALB forwards traffic to the private IP of EC2 in VPC1.
 3. Traffic flows:
 * Internet → Ingress VPC (ALB) → TGW → Inspection VPC (Firewall) → TGW → VPC1 (EC2)
 
-🔼 **North-South Outbound**
+ **North-South Outbound**
 
 1. EC2 instance in VPC1 wants to access the Internet.
 2. Traffic path:
 * VPC1 → TGW → Inspection VPC (Firewall) → TGW → Egress VPC → NAT Gateway → Internet
 
-🔁 **East-West Traffic (VPC1 ↔ VPC2)**
+ **East-West Traffic (VPC1 ↔ VPC2)**
 
 1. EC2 in VPC1 initiates connection to EC2 in VPC2.
 2. Traffic path:
@@ -125,13 +129,13 @@ This route configuration effectively forces **all traffic through the firewall**
 
 This forces **inspection on lateral movement**, a key requirement for zero trust and microsegmentation architectures.
 
-# 📦 Benefits of this Centralized Model
+#  Benefits of this Centralized Model
 
-* ✅ **Centralized Security Control**: All traffic (N-S and E-W) passes through a single inspection layer.
-* ✅ **Reduced Operational Overhead**: Avoid deploying firewall appliances in each VPC.
-* ✅ **Scalability**: Easily add more VPCs by attaching them to the TGW and configuring route tables.
-* ✅ **Granular Control**: Use AWS Network Firewall rules and Suricata-compatible rule groups for deep inspection.
-* ✅ **Simplified Troubleshooting**: Central point for logging, alerting, and anomaly detection.
+*  **Centralized Security Control**: All traffic (N-S and E-W) passes through a single inspection layer.
+*  **Reduced Operational Overhead**: Avoid deploying firewall appliances in each VPC.
+*  **Scalability**: Easily add more VPCs by attaching them to the TGW and configuring route tables.
+*  **Granular Control**: Use AWS Network Firewall rules and Suricata-compatible rule groups for deep inspection.
+*  **Simplified Troubleshooting**: Central point for logging, alerting, and anomaly detection.
 
-# 🧩 Final Thoughts
+#  Final Thoughts
 This centralized deployment model provides a clean, scalable way to enforce traffic inspection across a multi-VPC AWS environment. By centralizing the firewall in the Inspection VPC and using TGW route tables wisely, enterprises can meet security and compliance requirements without complex mesh-style connectivity or per-VPC inspection appliances.
