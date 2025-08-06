@@ -78,7 +78,7 @@ The architecture comprises **five VPCs** connected via **AWS Transit Gateway**, 
 * Forwards **CIDR blocks of each VPC **to the appropriate VPC via TGW.
 
 
-# Transit Gateway Route Tables Configuration
+## Transit Gateway Route Tables Configuration
 
 To enable centralized traffic inspection through the **Inspection VPC**, each VPC attachment to the T**ransit Gateway (TGW)** is associated with specific **TGW route tables**. These route tables control how traffic is forwarded between VPCs and ensure that **all inter-VPC and Internet-bound traffic passes through the Network Firewall**.
 
@@ -106,7 +106,7 @@ The **Inspection VPC** plays a central role and has its TGW attachment associate
 
 This route configuration effectively forces **all traffic through the firewall**—no matter if it's coming from the Internet, destined for it, or moving between application VPCs.
 
-#  Traffic Flow Scenarios
+## Traffic Flow Scenarios
 
  **North-South Inbound**
 
